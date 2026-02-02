@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #590d22;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ffb3c1;
+            z-index: 10;
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        /* Simple CSS for floating background hearts */
+        .heart-float {
+            position: absolute;
+            color: #ffb3c1;
+            opacity: 0.6;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="bg-hearts"></div>
+
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Happy Valentine's Day!</h1>
+        <p>To the most incredible woman I know,</p>
+        <p>
+            This is just a small corner of the internet 
+            dedicated to how much I love you. Thank you 
+            for making every day feel like February 14th.
+            a very small way to tell how do i love you 
+            <br></br>
+
+            Love You so so so so much mazi cutuuuuu Pilluuuuu...............
+        </p>
+        <p><strong>Forever yours, Your Partner Jeevan </strong></p>
+    </div>
+
+    <script>
+        // Logic to generate random background hearts
+        const bg = document.getElementById('bg-hearts');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            bg.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
